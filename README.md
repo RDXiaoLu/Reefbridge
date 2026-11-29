@@ -8,13 +8,21 @@ domain adaptation.
 
 ## Data access
 
-This repository currently documents the benchmark. **The image and annotation
-archives are not yet publicly downloadable from this repository.** Do not
-interpret this README or the public repository as a data license. If data
-are released, the versioned archive, permitted uses, and SHA-256 checksums
-will be linked here. Until then, use the repository's
-[issue tracker](https://github.com/RDXiaoLu/Reefbridge/issues) for availability
-questions; do not post raw imagery or other restricted material.
+See [GitHub Releases](https://github.com/RDXiaoLu/Reefbridge/releases)
+for the versioned SanyaCoral-CI data preview when available.
+**Educational and research use only.** The terms are included in both
+preview ZIPs and apply to the images, annotations, and examples.
+
+| Archive | Contents |
+| --- | --- |
+| `SanyaCoral-CI-annotations.zip` | Four labeled split files for the full benchmark, plus two unlabeled training views. |
+| `SanyaCoral-CI-fenjiezhou-train-preview.zip` | 598 of the 1,406 Fenjiezhou training images, with 1,431 matching colony annotations in the labeled split. |
+
+This is a **partial image release**, not the complete cross-island benchmark.
+It contains no Fenjiezhou validation or Wuzhizhou images, and is not sufficient
+to reproduce the paper's full evaluation. The annotation archive retains
+the original split files; for preview-only use, filter image records by which
+files are present and retain the annotations for those image IDs.
 
 ## Benchmark at a glance
 
@@ -31,6 +39,26 @@ The seven categories are *Acropora*, *Porites*, *Favites*, *Montipora*,
 COCO instance annotations: each colony has a genus label, a bounding box
 in [x, y, width, height] format, and a segmentation. Use category IDs
 from the supplied JSON rather than assigning new IDs from this list.
+
+### How the annotations were made
+
+1. A model-assisted interface based on
+   [CoralSCOP](https://openaccess.thecvf.com/content/CVPR2024/html/Zheng_CoralSCOP_Segment_any_COral_Image_on_this_Planet_CVPR_2024_paper.html)
+   supplied initial masks.
+2. Graduate annotators trained in marine science inspected the images,
+   corrected polygon boundaries, and reviewed genus labels. Polygons mark
+   individual colonies rather than merging all pixels of the same genus.
+3. The reviewed polygons were exported as COCO instance masks with
+   enclosing boxes and harmonized genus IDs. Automated checks screened
+   for missing image references, invalid categories, and invalid
+   box or polygon geometry. These checks do not establish annotation
+   completeness, and the dataset was not independently double-annotated.
+
+![Three Fenjiezhou images with reviewed coral colony polygons and bounding boxes](annotation-examples.jpg)
+
+*Left: underwater training images from the preview. Right: the same images
+with their COCO polygon masks, bounding boxes, and genus colors. These
+overlays show dataset annotations, not model predictions.*
 
 ### Evaluation protocol
 
@@ -79,8 +107,8 @@ SanyaCoral-CI/
     sanyacoral_common7_wuzhizhou_train_unlabeled.json
 ```
 
-For a versioned release, verify the downloaded archive parts before
-extracting them (Linux: `sha256sum -c SHA256SUMS.txt`). The unlabeled
+Verify the downloaded archive parts against the SHA-256 values on the
+release page before extracting them. The unlabeled
 files are views of the same training images with an empty `annotations`
 array, not extra imagery. Check the terms distributed with the release
 before reuse or redistribution.
