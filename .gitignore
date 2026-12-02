@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+data/
+work_dirs/
+pretrain/
+checkpoints/
+*.pth
+*.pt
+*.ckpt
+*.safetensors
+*.pkl
+*.zip
+*.log

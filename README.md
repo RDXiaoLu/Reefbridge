@@ -6,6 +6,21 @@ Fenjiezhou and Wuzhizhou in southern Hainan, China, with a shared closed-set
 taxonomy. **ReefBridge** is the associated research project on source-free
 domain adaptation.
 
+## Training code
+
+This repository provides the Fenjiezhou-to-Wuzhizhou (F2W)
+**source-side training code**: the baseline detector, Reef Structural
+Decoder (RSD), and Coral Discovery and Mask-guided Taxonomy Decoupling
+(CDMT). It also includes the training and evaluation entry points, COCO
+conversion, Common-7 split reconstruction, and leakage and annotation-free
+protocol checks.
+
+See the [installation and training guide](TRAINING.md) for the dependencies,
+three training stages, and evaluation commands. **No model weights or
+additional dataset files are included in this code release.** The
+annotation-free protocol checker is included, but this release does not
+include the ASPT/GSM-DTA adaptation algorithms or SFDA baselines.
+
 ## Data access
 
 See [GitHub Releases](https://github.com/RDXiaoLu/Reefbridge/releases)

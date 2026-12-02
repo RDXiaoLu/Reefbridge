@@ -1,0 +1,4 @@
+# Install PyTorch and full MMCV with matching CUDA from their official channels.
+mmengine==0.10.7
+numpy<2
+Pillow
