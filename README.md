@@ -23,21 +23,26 @@ include the ASPT/GSM-DTA adaptation algorithms or SFDA baselines.
 
 ## Data access
 
-See [GitHub Releases](https://github.com/RDXiaoLu/Reefbridge/releases)
-for the versioned SanyaCoral-CI data preview when available.
-**Educational and research use only.** The terms are included in both
-preview ZIPs and apply to the images, annotations, and examples.
+Download [SanyaCoral-CI Compact v1 on Google Drive](https://drive.google.com/drive/folders/15aSMz_sHWyau0o2XiXuhWYcNSaQ_YcKh).
+The compact release contains every image in the paper's four Common-7 splits:
+3,162 images and 10,452 annotated colony instances. The images and
+annotations are stored in Drive, not in this Git repository.
 
-| Archive | Contents |
-| --- | --- |
-| `SanyaCoral-CI-annotations.zip` | Four labeled split files for the full benchmark, plus two unlabeled training views. |
-| `SanyaCoral-CI-fenjiezhou-train-preview.zip` | 598 of the 1,406 Fenjiezhou training images, with 1,431 matching colony annotations in the labeled split. |
+**Educational and research use only.** The terms apply to the images and
+annotations and are included in `README_DATA.md` and the annotation archive.
 
-This is a **partial image release**, not the complete cross-island benchmark.
-It contains no Fenjiezhou validation or Wuzhizhou images, and is not sufficient
-to reproduce the paper's full evaluation. The annotation archive retains
-the original split files; for preview-only use, filter image records by which
-files are present and retain the annotations for those image IDs.
+Download all six `SanyaCoral-CI-compact-*.zip` archives (5.83 GB total)
+and `SHA256SUMS.txt` from Drive. The annotation archive contains the four original labeled COCO
+JSONs and two unlabeled training views. The image archives cover both train
+and validation splits for each island. Each ZIP is an independent archive.
+
+The release preserves split assignment, image paths, resolution, orientation,
+and annotation coordinates. The primary JPEG scan data in the validation
+images is unchanged. Training images were re-encoded as JPEG at quality 78
+when the resulting file was smaller, to reduce storage.
+Ancillary JPEG metadata, including GPS tags, is omitted. This is not a
+byte-identical mirror of the original training data; cite the compact version
+when reporting new experiments.
 
 ## Benchmark at a glance
 
@@ -71,7 +76,7 @@ from the supplied JSON rather than assigning new IDs from this list.
 
 ![Three Fenjiezhou images with reviewed coral colony polygons and bounding boxes](annotation-examples.jpg)
 
-*Left: underwater training images from the preview. Right: the same images
+*Left: underwater training images. Right: the same images
 with their COCO polygon masks, bounding boxes, and genus colors. These
 overlays show dataset annotations, not model predictions.*
 
@@ -122,8 +127,8 @@ SanyaCoral-CI/
     sanyacoral_common7_wuzhizhou_train_unlabeled.json
 ```
 
-Verify the downloaded archive parts against the SHA-256 values on the
-release page before extracting them. The unlabeled
+Verify the downloaded archive parts against `SHA256SUMS.txt` in Drive
+before extracting them. The unlabeled
 files are views of the same training images with an empty `annotations`
 array, not extra imagery. Check the terms distributed with the release
 before reuse or redistribution.
