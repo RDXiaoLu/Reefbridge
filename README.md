@@ -31,18 +31,13 @@ annotations are stored in Drive, not in this Git repository.
 **Educational and research use only.** The terms apply to the images and
 annotations and are included in `README_DATA.md` and the annotation archive.
 
-Download all six `SanyaCoral-CI-compact-*.zip` archives (5.83 GB total)
+Download all six `SanyaCoral-CI*.zip` archives
 and `SHA256SUMS.txt` from Drive. The annotation archive contains the four original labeled COCO
 JSONs and two unlabeled training views. The image archives cover both train
 and validation splits for each island. Each ZIP is an independent archive.
 
-The release preserves split assignment, image paths, resolution, orientation,
-and annotation coordinates. The primary JPEG scan data in the validation
-images is unchanged. Training images were re-encoded as JPEG at quality 78
-when the resulting file was smaller, to reduce storage.
-Ancillary JPEG metadata, including GPS tags, is omitted. This is not a
-byte-identical mirror of the original training data; cite the compact version
-when reporting new experiments.
+
+
 
 ## Benchmark at a glance
 
